@@ -8,6 +8,8 @@
 **Source repo under study:** [`raveracker/anoncitizen`](https://github.com/raveracker/anoncitizen) (fork of [`anon-aadhaar/anon-aadhaar`](https://github.com/anon-aadhaar/anon-aadhaar))
 **Status:** ✅ Phase-1 baseline complete; Phase-2 measurement work flagged in §7.
 
+> ⚠️ **Phase 2 update (2026-05-23):** Gas estimates below are pre-Chicago hardfork. Chicago (PIP-88) activated 2026-05-21 on mainnet and reprices BN254 precompiles 1.5×–3.6× and cold SLOAD 2.6×, raising the AnonCitizen verify path to ~487k gas / ~$0.0144 standard. See **[Research-Polygon-Gas](Research-Polygon-Gas)** for the Phase-2 reconciled numbers.
+
 ---
 
 ## 0. TL;DR
