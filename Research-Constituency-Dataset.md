@@ -4,8 +4,8 @@
 > **Owner agent:** `civic-researcher`
 > **Memory key:** `[[s1-constituency-source]]` →
 > `/Users/allan/.claude/projects/-Users-allan-Projects-factivist/memory/reference_s1_constituency_source.md`
-> **Tracking issue:** TBD (Phase 1 backlog issue in GitHub Project
-> *Factivist — S1 Verifiable Lean MVP*)
+> **Tracking issue:** [#4 — Research deliverable — constituency dataset + 36-category taxonomy wiki page](https://github.com/raveracker/factivist/issues/4)
+> **Cross-linked PRD:** [S1-PRD wiki](https://github.com/raveracker/factivist/wiki/S1-PRD) — see Feature 2 (complaint composer) and Feature 4 (browse/filter).
 > **Cross-refs:**
 > - [`docs/product/product-vison.md`](https://github.com/raveracker/factivist/blob/feat/season-1-orchestration/docs/product/product-vison.md) §1 (the 36 categories) and §2.1 (constituency auto-mapping)
 > - [`docs/action-plans/season-1/s1-action-plan.md`](https://github.com/raveracker/factivist/blob/feat/season-1-orchestration/docs/action-plans/season-1/s1-action-plan.md) §1 (Phase 1 deliverables), §4.3 ADR-007 (constituencies = closed reference dataset)

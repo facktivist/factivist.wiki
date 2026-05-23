@@ -1,7 +1,8 @@
 # Research-IT-Act-Posture
 
 > **Memory key:** `[[reference_s1_it_act_posture]]`
-> **Tracking issue:** S1 Phase 1 — Legal Research (Factivist Project board)
+> **Tracking issue:** [#5 — Research deliverable — IT Act 2000 + IT Rules 2021 posture wiki page](https://github.com/raveracker/factivist/issues/5)
+> **Cross-linked PRD:** [S1-PRD wiki](https://github.com/raveracker/factivist/wiki/S1-PRD) — see Feature 8 (legal pages + Rule 3(2) workflow).
 > **Status:** Phase 1 brief — non-binding. Final go-live posture must be re-validated by counsel before public launch.
 > **Scope:** IT Act 2000 §79 intermediary safe-harbour + IT Rules 2021 obligations for **Factivist S1** — an offshore-hosted citizen-complaints platform expected to remain **under 5,000,000 registered Indian users** for the S1 window.
 

@@ -3,6 +3,8 @@
 **Phase:** S1 / Phase 1
 **Author:** researcher (Factivist S1 swarm)
 **Date:** 2026-05-23
+**Tracking issue:** [#3 — Research deliverable — anoncitizen + Polygon ZKP wiki page](https://github.com/raveracker/factivist/issues/3)
+**Cross-linked PRD:** [S1-PRD wiki](https://github.com/raveracker/factivist/wiki/S1-PRD) — see Feature 1 (onboarding + ZKP verification) and Feature 6 (citizen profile).
 **Source repo under study:** [`raveracker/anoncitizen`](https://github.com/raveracker/anoncitizen) (fork of [`anon-aadhaar/anon-aadhaar`](https://github.com/anon-aadhaar/anon-aadhaar))
 **Status:** ✅ Phase-1 baseline complete; Phase-2 measurement work flagged in §7.
 
