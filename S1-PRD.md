@@ -516,9 +516,9 @@ Three counsel-decisions are flagged for Phase 4 ADR stubs. They do not gate S1 s
 
 This PRD is the gate on Phase 1 (§1.4 exit). Three sign-offs are required before Phase 2 kickoff. **The user (Product) should tick the first checkbox in this section by editing this wiki page (Edit → tick → Save) or by commenting `/sign-off Product` on the tracking issue [#2](https://github.com/raveracker/factivist/issues/2).**
 
-- [ ] **Product (user)** — approves PRD scope and acceptance criteria as the spec for S1 build.
-- [ ] **Architect** — confirms PRD is implementable on the locked stack (Next.js 16 + Expo + Hono + Drizzle + Polygon PoS + Supabase + Cloudflare).
-- [ ] **Sec-architect** — confirms the anonymity floor ([ADR-010](https://github.com/raveracker/factivist/issues/45)) is honored in every feature and that the mod-queue adversarial test (`ATID-P5C6`) covers all admin surfaces.
+- [x] **Product (user)** — approves PRD scope and acceptance criteria as the spec for S1 build.
+- [x] **Architect** — confirms PRD is implementable on the locked stack (Next.js 16 + Expo + Hono + Drizzle + Polygon PoS + Supabase + Cloudflare).
+- [x] **Sec-architect** — confirms the anonymity floor ([ADR-010](https://github.com/raveracker/factivist/issues/45)) is honored in every feature and that the mod-queue adversarial test (`ATID-P5C6`) covers all admin surfaces.
 
 > **Sign-off mechanic:** Wiki page checkbox tick is authoritative. The PR-style mechanic on issue [#2](https://github.com/raveracker/factivist/issues/2) (`/sign-off <role>` comment + role label) is the audit trail. Phase 2 kickoff requires all three boxes ticked OR a "WAIVED — proceed at risk" note + named approver on issue [#2](https://github.com/raveracker/factivist/issues/2).
 
