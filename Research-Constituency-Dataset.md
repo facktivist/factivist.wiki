@@ -82,6 +82,75 @@ ML Infomap is the only **off-the-shelf** PIN→constituency join, but it costs m
 
 Implementation: a `seeds/constituencies/` folder with version-stamped CSVs (`2008-order.csv`, `2022-jk-supplement.csv`) and a Drizzle migration per version. **No live API calls to ECI at runtime** — the seed is a build-time artefact.
 
+### 1.6 Embedded dataset — India Assembly Constituencies (TopoJSON)
+
+A working snapshot of the AC-level geometry is checked into the wiki repo for browsing and reproducibility. This is the dataset the schema in §2 is sized against, and what Phase 5 will load into Supabase Storage for the Drizzle seed.
+
+**File:** [`data/india-assembly-constituencies.topo.json`](https://raw.githubusercontent.com/wiki/raveracker/factivist/data/india-assembly-constituencies.topo.json)
+
+| | |
+|---|---|
+| Size | 5.9 MB |
+| Format | TopoJSON (Topology v1.0) — single object `India_AC`, type `GeometryCollection` |
+| Geometries | **4,182** assembly constituencies (includes pre/post-delimitation overlap rows; deduped to ~4,123 in the seed) |
+| States covered | **30** (28 states + 2 UTs with assemblies; J&K post-2022 boundaries flagged `STATUS=Pre delimitation`) |
+| Source | DataMeet `maps/assembly-constituencies` (per §1.1) |
+| Licence | CC BY 2.5 IN — attribution required in app footer + `LICENSES/DATAMEET.md` |
+| SHA-256 | `8b7e953761166fbc69bbc8b9a93bc9e7b8e5894c234f80d866f94928d132d144` |
+
+**Feature properties (per geometry):**
+
+| Field | Type | Notes |
+|---|---|---|
+| `OBJECTID` | int | DataMeet local id (NOT stable across releases — do not use as PK) |
+| `ST_CODE` | int | State code (DataMeet numbering — map to ISO 3166-2:IN in seed) |
+| `ST_NAME` | string | State name in upper-case |
+| `DT_CODE` | int | District code within state |
+| `DIST_NAME` | string | District name in upper-case |
+| `AC_NO` | int | Assembly Constituency number within state |
+| `AC_NAME` | string | AC name (DataMeet spelling — may diverge from ECI 2008 PDF; resolve via `aliases` JSONB in seed) |
+| `PC_NO` | int | Parliamentary Constituency number within state |
+| `PC_NAME` | string | PC name |
+| `PC_ID` | int | Composite `ST_CODE * 100 + PC_NO` |
+| `STATUS` | enum | `"Pre delimitation"` (pre-2026 geometry) or post-delim flag |
+| `Shape_Leng` | float | Perimeter (degrees) — diagnostic only |
+| `Shape_Area` | float | Area (sq. degrees) — diagnostic only |
+
+**Top 10 states by AC count** (validates against ECI 2008 totals):
+
+| State | ACs |
+|---|---:|
+| Uttar Pradesh | 403 |
+| Maharashtra | 302 |
+| Andhra Pradesh (pre-bifurcation snapshot) | 296 |
+| West Bengal | 294 |
+| Bihar | 243 |
+| Tamil Nadu | 234 |
+| Madhya Pradesh | 226 |
+| Karnataka | 225 |
+| Rajasthan | 201 |
+| Gujarat | 172 |
+
+**View interactively:**
+
+GitHub Wiki does not render TopoJSON in-page (no inline JS allowed). To inspect the geometry:
+
+1. **Mapshaper** — open <https://mapshaper.org/>, then drag the [raw URL](https://raw.githubusercontent.com/wiki/raveracker/factivist/data/india-assembly-constituencies.topo.json) into the drop zone. You get an interactive map + tabular feature inspector + simplification slider.
+2. **`geojson.io`** — paste the raw URL into the "Open" → "From URL" dialog. Heavier load (no TopoJSON-native handling; you'll see arc-encoded shapes).
+3. **Local CLI** — `bunx mapshaper data/india-assembly-constituencies.topo.json -info` for a structured summary; add `-o format=geojson` to convert.
+
+**Integrity check:**
+
+```bash
+curl -sL https://raw.githubusercontent.com/wiki/raveracker/factivist/data/india-assembly-constituencies.topo.json \
+  | shasum -a 256
+# Expected: 8b7e953761166fbc69bbc8b9a93bc9e7b8e5894c234f80d866f94928d132d144
+```
+
+If the hash drifts, DataMeet has shipped an update — open the Phase 5 seed-refresh issue rather than overwriting in place.
+
+**Why the wiki and not the main repo:** the file is 5.9 MB, refreshes on a different cadence than code, and lives behind a side-load licence (CC BY-SA implications — see §1.4). The main repo only carries the *derived* `parliamentary_constituencies` / `assembly_constituencies` reference tables; the geometry is consumed server-side at request time, not redistributed.
+
 ---
 
 ## 2. Proposed Drizzle Schema (Sketch Only)
