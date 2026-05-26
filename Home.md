@@ -5,7 +5,6 @@ identity (anon-aadhaar), Postgres-anchored S1 / Polygon-anchored S2,
 manual moderation, IT Rules 2021 + DPDP Act 2023 compliant.
 
 - **Repo:** [`facktivist/factivist`](https://github.com/facktivist/factivist)
-- **Project board:** [Project #3](https://github.com/users/facktivist/projects/3)
 - **Action plan:** [`docs/action-plans/season-1/s1-action-plan.md`](https://github.com/facktivist/factivist/blob/main/docs/action-plans/season-1/s1-action-plan.md)
 - **Sister doc:** [`docs/action-plans/season-2/s2-action-plan.md`](https://github.com/facktivist/factivist/blob/main/docs/action-plans/season-2/s2-action-plan.md)
 
