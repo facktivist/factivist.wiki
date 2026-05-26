@@ -6,6 +6,9 @@ manual moderation, IT Rules 2021 + DPDP Act 2023 compliant.
 
 - **Repo:** [`facktivist/factivist`](https://github.com/facktivist/factivist)
 - **Project board:** [Project #4](https://github.com/users/facktivist/projects/4)
+  — mirrors every issue in the repo (116 as of 2026-05-26: 9 open
+  Phase-9-tagged + 107 closed). Re-populate from a fresh clone via
+  `scripts/project/bootstrap.sh` then `scripts/project/sync-status.sh`.
 - **Action plan:** [`docs/action-plans/season-1/s1-action-plan.md`](https://github.com/facktivist/factivist/blob/main/docs/action-plans/season-1/s1-action-plan.md)
 - **Sister doc:** [`docs/action-plans/season-2/s2-action-plan.md`](https://github.com/facktivist/factivist/blob/main/docs/action-plans/season-2/s2-action-plan.md)
 
